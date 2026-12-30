@@ -1,0 +1,3 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:craft_profit/main.dart';
+void main(){test('price includes margin and fee',(){expect(recommendedPrice(10,30,20),20);expect(profit(10,20,20),6);});test('invalid margin',(){expect(()=>recommendedPrice(10,80,20),throwsArgumentError);});test('material and product round trip',(){final m=MaterialCost('m','Wax','g',1000,20);final p=Product('p','Candle',[Ingredient(m.name,m.unit,100,m.rate)],1,5,1,2,30,10,0);expect(p.cost,10);expect(Product.fromJson(p.toJson()).suggested,closeTo(16.6666667,0.00001));});test('number validation',(){expect(number('1,5'),1.5);expect(number('NaN'),isNull);expect(number('-1'),isNull);});}
